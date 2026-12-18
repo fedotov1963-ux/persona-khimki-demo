@@ -45,6 +45,11 @@ p.sub{color:var(--muted);margin-bottom:30px;max-width:640px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14.5px}
 .chip b{color:var(--accent);font-weight:600}
+.masters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.master{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.master h3{font-size:19px;color:var(--accent);margin-bottom:4px}
+.master .m-spec{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.master .m-rate{font-size:13px;color:var(--accent2);font-weight:600;margin-bottom:8px}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .price-card h3{font-size:18px;color:var(--accent);margin-bottom:12px}
@@ -83,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 .dock a.pri{background:var(--accent);color:#211a15;border-color:var(--accent)}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr}
-  .price-grid,.reviews{grid-template-columns:1fr 1fr}
+  .price-grid,.reviews,.masters{grid-template-columns:1fr 1fr}
   .steps,.promises,.photos{grid-template-columns:1fr 1fr}
   .contacts{grid-template-columns:1fr}
   .hero h1{font-size:32px}
@@ -93,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
   .brand{font-size:19px}
   .badge{white-space:normal;flex-wrap:wrap;border-radius:14px}
   .top .btn{padding:10px 14px;font-size:13px}
-  .price-grid,.reviews,.steps,.promises,.photos{grid-template-columns:1fr}
+  .price-grid,.reviews,.steps,.promises,.photos,.masters{grid-template-columns:1fr}
   .book-grid{grid-template-columns:1fr}
   section{padding:44px 0}
 }
@@ -117,12 +122,42 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
     <form class="book" onsubmit="return false">
       <h3>Онлайн-запись</h3>
       <div class="book-grid">
+        <select id="f-master">
+          <option>Любой специалист</option>
+          <option>Аида Аширметова (мастер ногтевого сервиса)</option>
+          <option>Ксения Силкина (мастер)</option>
+          <option>Виктория Якушкина (стилист)</option>
+          <option>Виктория Климова (стилист)</option>
+          <option>Тина Поповицкая (стилист)</option>
+          <option>Дарья Селиверстова (стилист)</option>
+          <option>Ирина Сойчук (стилист)</option>
+          <option>Станислав Горбунов (стилист)</option>
+          <option>Умар Джураев (стилист)</option>
+        </select>
         <select id="f-svc">
-          <option>Стрижка (мытьё, стрижка, сушка) - 4000 ₽</option>
-          <option>Окрашивание L'Oréal - от 7400 ₽</option>
-          <option>Мелирование - от 8400 ₽</option>
-          <option>Комплекс маникюр - 3700 ₽</option>
-          <option>Комплекс педикюр - 4900 ₽</option>
+          <optgroup label="Стрижки">
+            <option>Женский Стиль (мытьё, стрижка, сушка) - 4000 ₽</option>
+            <option>Мужской Стиль (мытьё, стрижка, сушка) - 4000 ₽</option>
+            <option>Детский Стиль (6-10 лет) - 3000 ₽</option>
+            <option>Коррекция чёлки - 1300 ₽</option>
+          </optgroup>
+          <optgroup label="Окрашивание">
+            <option>Окрашивание L'Oréal - от 7400 ₽</option>
+            <option>Мелирование - от 8400 ₽</option>
+            <option>Блондирование - от 4500 ₽</option>
+          </optgroup>
+          <optgroup label="Маникюр">
+            <option>Комплекс маникюр (снятие+покрытие+укрепление) - 3700 ₽</option>
+            <option>Аппаратный/комбинированный маникюр - 2000 ₽</option>
+            <option>Покрытие гель-лак Luxio - 1500 ₽</option>
+            <option>Покрытие «Кошачий глаз» - 1800 ₽</option>
+            <option>Мужской маникюр - 2200 ₽</option>
+          </optgroup>
+          <optgroup label="Педикюр">
+            <option>Комплекс педикюр (педикюр+покрытие+снятие) - 4900 ₽</option>
+            <option>Smart/аппаратный/комбинированный педикюр - 3500 ₽</option>
+            <option>Экспресс-педикюр - 2000 ₽</option>
+          </optgroup>
           <option>Другое (уточню в сообщении)</option>
         </select>
         <select id="f-day"></select>
@@ -159,6 +194,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
     <div class="chip">Визаж и косметология</div>
     <div class="chip">Барбер-услуги</div>
     <div class="chip">Подарочные сертификаты</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Наши мастера</h2>
+  <p class="sub">К ним можно записаться по имени - так же, как на Яндекс.Картах.</p>
+  <div class="masters">
+    <div class="master"><h3>Аида Аширметова</h3><div class="m-spec">Мастер ногтевого сервиса</div><div class="m-rate">★ 4,9 · 62 оценки</div></div>
+    <div class="master"><h3>Ксения Силкина</h3><div class="m-spec">Мастер</div><div class="m-rate"></div></div>
+    <div class="master"><h3>Виктория Якушкина</h3><div class="m-spec">Стилист мужской, топ-мастер женский</div><div class="m-rate">★ 4,9 · 182 оценки</div></div>
+    <div class="master"><h3>Виктория Климова</h3><div class="m-spec">Стилист</div><div class="m-rate">★ 4,9 · 143 оценки</div></div>
+    <div class="master"><h3>Тина Поповицкая</h3><div class="m-spec">Стилист</div><div class="m-rate">★ 5,0 · 135 оценок</div></div>
+    <div class="master"><h3>Дарья Селиверстова</h3><div class="m-spec">Стилист</div><div class="m-rate">★ 5,0 · 271 оценка</div></div>
+    <div class="master"><h3>Ирина Сойчук</h3><div class="m-spec">Стилист женский</div><div class="m-rate">★ 5,0 · 164 оценки</div></div>
+    <div class="master"><h3>Станислав Горбунов</h3><div class="m-spec">Стилист женский</div><div class="m-rate">★ 5,0 · 216 оценок</div></div>
+    <div class="master"><h3>Умар Джураев</h3><div class="m-spec">Стилист</div><div class="m-rate">★ 5,0 · 376 оценок</div></div>
   </div>
 </section>
 
@@ -272,6 +323,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
       <p>Да, принимаем банковские карты. Подарочные сертификаты оформляем на любую сумму.</p>
     </details>
     <details>
+      <summary>Можно записаться к конкретному мастеру?</summary>
+      <p>Да. Выберите мастера в форме записи выше - у нас 9 специалистов: стилисты, топ-мастера и мастера ногтевого сервиса. Так же запись к мастеру работает на Яндекс.Картах.</p>
+    </details>
+    <details>
       <summary>Делаете детские стрижки?</summary>
       <p>Да, стрижем детей от 6 лет. Детская стрижка (6-10 лет) - 3000 ₽, длительность около часа.</p>
     </details>
@@ -320,14 +375,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
   }
   day.innerHTML = opts.join('');
   function upd(){
+    var master = document.getElementById('f-master').value;
     var svc = document.getElementById('f-svc').value;
     var name = document.getElementById('f-name').value || '(имя)';
     var phone = document.getElementById('f-phone').value || '(телефон)';
     document.getElementById('preview').textContent =
-      'Здравствуйте! Хочу записаться: ' + svc + '. День: ' + day.value +
-      ', время: ' + document.getElementById('f-time').value + '. ' + name + ', ' + phone;
+      'Здравствуйте! Хочу записаться: ' + svc + '. Мастер: ' + master +
+      '. День: ' + day.value + ', время: ' + document.getElementById('f-time').value +
+      '. ' + name + ', ' + phone;
   }
-  ['f-svc','f-day','f-time','f-name','f-phone'].forEach(function(id){
+  ['f-master','f-svc','f-day','f-time','f-name','f-phone'].forEach(function(id){
     document.getElementById(id).addEventListener('input', upd);
     document.getElementById(id).addEventListener('change', upd);
   });
